@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mandarin Learn</string>
+    <string name="voice_name">her</string>
+    <string name="hear_voice_say_it">Hear %1$s say it</string>
+    <string name="slow_speed_label">Slow (0.65×)</string>
+    <string name="got_it">Got it</string>
+    <string name="learned_badge">Learned</string>
+    <string name="progress_summary">%1$d / %2$d learned</string>
+    <string name="audio_error_message">Could not play audio clip (%1$s)</string>
+    <string name="wotd_channel_name">Word of the Day</string>
+    <string name="wotd_channel_description">Daily Mandarin vocabulary reminder</string>
+    <string name="wotd_notification_title">Word of the Day: %1$s</string>
+    <string name="wotd_notification_body">%1$s — %2$s</string>
+</resources>

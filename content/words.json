@@ -1,0 +1,130 @@
+[
+  {
+    "id": "ni-hao",
+    "hanzi": "你好",
+    "pinyin": "nǐ hǎo",
+    "tones": [3, 3],
+    "english": "hello",
+    "audio": "ni-hao.m4a"
+  },
+  {
+    "id": "xie-xie",
+    "hanzi": "谢谢",
+    "pinyin": "xiè xie",
+    "tones": [4, 5],
+    "english": "thank you",
+    "audio": "xie-xie.m4a"
+  },
+  {
+    "id": "zai-jian",
+    "hanzi": "再见",
+    "pinyin": "zài jiàn",
+    "tones": [4, 4],
+    "english": "goodbye",
+    "audio": "zai-jian.m4a"
+  },
+  {
+    "id": "wo-ai-ni",
+    "hanzi": "我爱你",
+    "pinyin": "wǒ ài nǐ",
+    "tones": [3, 4, 3],
+    "english": "I love you",
+    "audio": "wo-ai-ni.m4a"
+  },
+  {
+    "id": "zao-an",
+    "hanzi": "早安",
+    "pinyin": "zǎo ān",
+    "tones": [3, 1],
+    "english": "good morning",
+    "audio": "zao-an.m4a"
+  },
+  {
+    "id": "wan-an",
+    "hanzi": "晚安",
+    "pinyin": "wǎn ān",
+    "tones": [3, 1],
+    "english": "good night",
+    "audio": "wan-an.m4a"
+  },
+  {
+    "id": "hao-chi",
+    "hanzi": "好吃",
+    "pinyin": "hǎo chī",
+    "tones": [3, 1],
+    "english": "delicious",
+    "audio": "hao-chi.m4a"
+  },
+  {
+    "id": "he-shui",
+    "hanzi": "喝水",
+    "pinyin": "hē shuǐ",
+    "tones": [1, 3],
+    "english": "drink water",
+    "audio": "he-shui.m4a"
+  },
+  {
+    "id": "ka-fei",
+    "hanzi": "咖啡",
+    "pinyin": "kā fēi",
+    "tones": [1, 1],
+    "english": "coffee",
+    "audio": "ka-fei.m4a"
+  },
+  {
+    "id": "peng-you",
+    "hanzi": "朋友",
+    "pinyin": "péng you",
+    "tones": [2, 5],
+    "english": "friend",
+    "audio": "peng-you.m4a"
+  },
+  {
+    "id": "gao-xing",
+    "hanzi": "高兴",
+    "pinyin": "gāo xìng",
+    "tones": [1, 4],
+    "english": "happy / glad",
+    "audio": "gao-xing.m4a"
+  },
+  {
+    "id": "mei-guan-xi",
+    "hanzi": "没关系",
+    "pinyin": "méi guān xi",
+    "tones": [2, 1, 5],
+    "english": "no problem / it's okay",
+    "audio": "mei-guan-xi.m4a"
+  },
+  {
+    "id": "dui-bu-qi",
+    "hanzi": "对不起",
+    "pinyin": "duì bu qǐ",
+    "tones": [4, 5, 3],
+    "english": "I'm sorry",
+    "audio": "dui-bu-qi.m4a"
+  },
+  {
+    "id": "tai-hao-le",
+    "hanzi": "太好了",
+    "pinyin": "tài hǎo le",
+    "tones": [4, 3, 5],
+    "english": "great / wonderful",
+    "audio": "tai-hao-le.m4a"
+  },
+  {
+    "id": "xiu-xi",
+    "hanzi": "休息",
+    "pinyin": "xiū xi",
+    "tones": [1, 5],
+    "english": "to rest",
+    "audio": "xiu-xi.m4a"
+  },
+  {
+    "id": "hui-jia",
+    "hanzi": "回家",
+    "pinyin": "huí jiā",
+    "tones": [2, 1],
+    "english": "go home",
+    "audio": "hui-jia.m4a"
+  }
+]
