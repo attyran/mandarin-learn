@@ -12,6 +12,13 @@ class WordsContentValidationTest {
 
     private val json = Json { ignoreUnknownKeys = false }
 
+    // Simplified-only forms that must never appear in Traditional Chinese content (AC-1.3)
+    private val simplifiedOnlyChars = setOf(
+        '谢', '见', '爱', '兴', '没', '关', '系', '对', '么', '这',
+        '个', '们', '来', '时', '会', '说', '国', '语', '学', '习',
+        '欢', '迎', '买', '卖', '钱', '车', '东', '西', '饭', '饮'
+    )
+
     @Test
     fun `words json is valid and all audio files exist`() {
         val contentDir = sequenceOf(
@@ -34,6 +41,10 @@ class WordsContentValidationTest {
                 entry.id.matches(Regex("^[a-z0-9-]+$"))
             )
             assertFalse("Hanzi must not be blank for ${entry.id}", entry.hanzi.isBlank())
+            assertTrue(
+                "Hanzi for ${entry.id} (${entry.hanzi}) must use Traditional Chinese, not Simplified (AC-1.3)",
+                entry.hanzi.none { it in simplifiedOnlyChars }
+            )
             assertFalse("English must not be blank for ${entry.id}", entry.english.isBlank())
 
             val syllables = entry.pinyin.trim().split(Regex("\\s+"))

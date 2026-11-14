@@ -36,17 +36,18 @@ mandarin-learn/
 ```json
 [
   {
-    "id": "ni-hao",
-    "hanzi": "你好",
-    "pinyin": "nǐ hǎo",
-    "tones": [3, 3],
-    "english": "hello",
-    "audio": "ni-hao.m4a"
+    "id": "xie-xie",
+    "hanzi": "謝謝",
+    "pinyin": "xiè xie",
+    "tones": [4, 5],
+    "english": "thank you",
+    "audio": "xie-xie.m4a"
   }
 ]
 ```
 - `id`: Stable kebab-case ASCII identifier (never the hanzi character).
-- `tones`: Array of integer tone numbers per syllable (`1`, `2`, `3`, `4`, `5` for neutral) so UI can color each syllable accurately alongside the tone marks in `pinyin`.
+- `hanzi`: **Traditional Chinese characters (繁體中文)** only; Simplified Chinese is prohibited (`AC-1.3`).
+- `pinyin` & `tones`: Reflect **Taiwanese Mandarin** pronunciation; `tones` is an array of integer tone numbers per syllable (`1`, `2`, `3`, `4`, `5` for neutral) so UI can color each syllable accurately alongside the tone marks in `pinyin`.
 - `audio`: Filename under `assets/audio/`.
 
 ### Room Entity (`WordEntity`)
@@ -72,7 +73,7 @@ mandarin-learn/
   ```bash
   ffmpeg -i input.wav -c:a aac -b:a 64k -ac 1 output.m4a
   ```
-- **Dev Placeholder Script:** A Python/shell helper using macOS `say` (e.g., `Tingting` or `Meijia` voice if available) + `ffmpeg` to generate placeholder `.m4a` files for the starter word list so audio playback works end-to-end before real recordings are added.
+- **Dev Placeholder Script:** A Python/shell helper using macOS `say -v Meijia` (`zh_TW` Taiwanese Mandarin voice) + `ffmpeg` to generate placeholder `.m4a` files for the starter word list so audio playback works end-to-end before real recordings are added.
 
 ## 5. Visual Design System (Ink & Paper)
 

@@ -37,6 +37,17 @@ class WordRepository(
             )
         }
         wordDao.insertWordsIgnore(entities)
+        entities.forEach { entity ->
+            wordDao.updateWordContent(
+                wordId = entity.id,
+                hanzi = entity.hanzi,
+                pinyin = entity.pinyin,
+                tonesCsv = entity.tonesCsv,
+                english = entity.english,
+                audioFile = entity.audioFile,
+                sortOrder = entity.sortOrder
+            )
+        }
     }
 
     suspend fun setWordLearned(wordId: String, isLearned: Boolean) = withContext(Dispatchers.IO) {

@@ -2,7 +2,12 @@
 
 ## Purpose
 
-Build an Android-first Mandarin learning app centered on pronunciation audio recorded by the user's wife, prioritizing a calm, focused flashcard experience ("Ink and Paper") over gamified clutter.
+Build an Android-first Mandarin learning app centered on pronunciation audio recorded by the user's wife, focused specifically on **Traditional Chinese characters (繁體中文)** and **Taiwanese Mandarin (國語) / Taiwanese usage**, prioritizing a calm, focused flashcard experience ("Ink and Paper") over gamified clutter.
+
+## Language & Script Standard
+
+- **Traditional Chinese Only:** All characters across `content/words.json`, UI, notifications, and tests MUST use Traditional Chinese (繁體字), never Simplified Chinese (简体字).
+- **Taiwanese Mandarin & Taiwanese Focus:** Vocabulary choices, phrasing, and pronunciation/tone markings follow Taiwanese Mandarin (臺灣國語) and Taiwanese everyday usage.
 
 ## Spec-Driven Development Workflow
 

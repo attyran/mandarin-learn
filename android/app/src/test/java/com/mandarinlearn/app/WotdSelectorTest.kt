@@ -12,8 +12,8 @@ class WotdSelectorTest {
 
     private val sampleWords = listOf(
         WordEntity("ni-hao", "你好", "nǐ hǎo", "3,3", "hello", "ni-hao.m4a", isLearned = true, sortOrder = 0),
-        WordEntity("xie-xie", "谢谢", "xiè xie", "4,5", "thank you", "xie-xie.m4a", isLearned = false, sortOrder = 1),
-        WordEntity("zai-jian", "再见", "zài jiàn", "4,4", "goodbye", "zai-jian.m4a", isLearned = false, sortOrder = 2)
+        WordEntity("xie-xie", "謝謝", "xiè xie", "4,5", "thank you", "xie-xie.m4a", isLearned = false, sortOrder = 1),
+        WordEntity("zai-jian", "再見", "zài jiàn", "4,4", "goodbye", "zai-jian.m4a", isLearned = false, sortOrder = 2)
     )
 
     @Test

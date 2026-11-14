@@ -1,6 +1,6 @@
 # mandarin-learn
 
-A personal Mandarin learning app centered on pronunciation audio recorded by a familiar voice (my wife's). Built **Android-first** using **spec-driven development**, with shared content and audio structured for a future **iOS** app.
+A personal Mandarin learning app centered on pronunciation audio recorded by a familiar voice (my wife's), focused on **Traditional Chinese (繁體中文)** and **Taiwanese Mandarin / Taiwanese**. Built **Android-first** using **spec-driven development**, with shared content and audio structured for a future **iOS** app.
 
 ## MVP Scope
 

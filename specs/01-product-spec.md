@@ -2,20 +2,21 @@
 
 ## 1. Overview
 
-A personal Mandarin vocabulary app for Android where every word features pronunciation audio recorded by a familiar voice (the learner's wife). The MVP uses **Direction A: Ink and Paper**—a warm, tactile flashcard aesthetic with cream backgrounds, ink typography, and vermilion accents.
+A personal Mandarin vocabulary app for Android where every word features pronunciation audio recorded by a familiar voice (the learner's wife). The app focuses on **Traditional Chinese (繁體中文)** and **Taiwanese Mandarin / Taiwanese** usage. The MVP uses **Direction A: Ink and Paper**—a warm, tactile flashcard aesthetic with cream backgrounds, ink typography, and vermilion accents.
 
 ## 2. User Persona & Core Goal
 
-- **Learner:** Beginner Mandarin learner practicing vocabulary daily on Android.
+- **Learner:** Beginner learning Traditional Mandarin and Taiwanese vocabulary daily on Android.
 - **Voice Contributor:** User's wife, whose recorded voice is the centerpiece of the app (referenced via a configurable display name placeholder, e.g., `[NAME]`, in strings).
 
 ## 3. Functional Requirements & Acceptance Criteria
 
 ### FR-1: Bundled Starter Vocabulary & First-Launch Seeding
-- **Description:** The app ships with a starter set of 10–20 common Mandarin words in `words.json` alongside matching `.m4a` audio clips (placeholder/TTS clips during development until real recordings are dropped in).
+- **Description:** The app ships with a starter set of 10–20 common Traditional Mandarin / Taiwanese words in `words.json` alongside matching `.m4a` audio clips (placeholder/TTS clips during development until real recordings are dropped in).
 - **Acceptance Criteria:**
   - `AC-1.1`: On first launch, the local database is seeded from `words.json` without requiring network access.
-  - `AC-1.2`: Subsequent launches preserve user progress (`isLearned`) and do not overwrite existing learned states.
+  - `AC-1.2`: Subsequent launches preserve user progress (`isLearned`) and do not overwrite existing learned states, while keeping word text/pronunciation metadata in sync with `words.json`.
+  - `AC-1.3`: All vocabulary entries use **Traditional Chinese characters (繁體中文)** and **Taiwanese Mandarin** pronunciation/tones (no Simplified Chinese characters).
 
 ### FR-2: Word List Screen
 - **Description:** Home screen displaying all available words with their hanzi, pinyin, English meaning, and a clear learned / not-learned marker.

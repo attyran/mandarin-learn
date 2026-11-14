@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Generate placeholder mono 64kbps AAC (.m4a) audio clips for content/words.json.
-Uses macOS `say` (Tingting voice) + `ffmpeg` when available, falling back to a
-short synthesized sine-wave chime if `say` fails in headless/sandboxed environments.
+Uses macOS `say` (Meijia zh_TW Taiwanese Mandarin voice) + `ffmpeg` when available,
+falling back to a short synthesized sine-wave chime if `say` fails in headless/sandboxed environments.
 
 When real WAV recordings from your wife are ready, convert them with:
   ffmpeg -i input.wav -c:a aac -b:a 64k -ac 1 content/audio/<id>.m4a
@@ -23,7 +23,7 @@ def generate_with_say(hanzi: str, out_m4a: pathlib.Path) -> bool:
         aiff_path = pathlib.Path(tmp.name)
     try:
         res = subprocess.run(
-            ["say", "-v", "Tingting", "-o", str(aiff_path), hanzi],
+            ["say", "-v", "Meijia", "-o", str(aiff_path), hanzi],
             capture_output=True,
             text=True,
         )
@@ -85,7 +85,7 @@ def main() -> None:
         used_tts = generate_with_say(word["hanzi"], out_path)
         if not used_tts:
             generate_fallback_tone(idx, out_path)
-        mode = "TTS (Tingting)" if used_tts else "Fallback tone"
+        mode = "TTS (Meijia zh_TW)" if used_tts else "Fallback tone"
         print(f"Generated {out_path.name} ({out_path.stat().st_size} bytes) [{mode}]")
 
 

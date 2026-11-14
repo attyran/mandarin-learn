@@ -23,6 +23,28 @@ interface WordDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertWordsIgnore(words: List<WordEntity>)
 
+    @Query(
+        """
+        UPDATE words
+        SET hanzi = :hanzi,
+            pinyin = :pinyin,
+            tonesCsv = :tonesCsv,
+            english = :english,
+            audioFile = :audioFile,
+            sortOrder = :sortOrder
+        WHERE id = :wordId
+        """
+    )
+    suspend fun updateWordContent(
+        wordId: String,
+        hanzi: String,
+        pinyin: String,
+        tonesCsv: String,
+        english: String,
+        audioFile: String,
+        sortOrder: Int
+    )
+
     @Query("UPDATE words SET isLearned = :isLearned, learnedAt = :learnedAt WHERE id = :wordId")
     suspend fun updateLearnedState(wordId: String, isLearned: Boolean, learnedAt: Long?)
 }

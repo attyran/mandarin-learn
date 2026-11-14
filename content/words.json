@@ -9,7 +9,7 @@
   },
   {
     "id": "xie-xie",
-    "hanzi": "谢谢",
+    "hanzi": "謝謝",
     "pinyin": "xiè xie",
     "tones": [4, 5],
     "english": "thank you",
@@ -17,7 +17,7 @@
   },
   {
     "id": "zai-jian",
-    "hanzi": "再见",
+    "hanzi": "再見",
     "pinyin": "zài jiàn",
     "tones": [4, 4],
     "english": "goodbye",
@@ -25,7 +25,7 @@
   },
   {
     "id": "wo-ai-ni",
-    "hanzi": "我爱你",
+    "hanzi": "我愛你",
     "pinyin": "wǒ ài nǐ",
     "tones": [3, 4, 3],
     "english": "I love you",
@@ -74,14 +74,14 @@
   {
     "id": "peng-you",
     "hanzi": "朋友",
-    "pinyin": "péng you",
-    "tones": [2, 5],
+    "pinyin": "péng yǒu",
+    "tones": [2, 3],
     "english": "friend",
     "audio": "peng-you.m4a"
   },
   {
     "id": "gao-xing",
-    "hanzi": "高兴",
+    "hanzi": "高興",
     "pinyin": "gāo xìng",
     "tones": [1, 4],
     "english": "happy / glad",
@@ -89,17 +89,17 @@
   },
   {
     "id": "mei-guan-xi",
-    "hanzi": "没关系",
-    "pinyin": "méi guān xi",
-    "tones": [2, 1, 5],
+    "hanzi": "沒關係",
+    "pinyin": "méi guān xì",
+    "tones": [2, 1, 4],
     "english": "no problem / it's okay",
     "audio": "mei-guan-xi.m4a"
   },
   {
     "id": "dui-bu-qi",
-    "hanzi": "对不起",
-    "pinyin": "duì bu qǐ",
-    "tones": [4, 5, 3],
+    "hanzi": "對不起",
+    "pinyin": "duì bù qǐ",
+    "tones": [4, 4, 3],
     "english": "I'm sorry",
     "audio": "dui-bu-qi.m4a"
   },
@@ -114,8 +114,8 @@
   {
     "id": "xiu-xi",
     "hanzi": "休息",
-    "pinyin": "xiū xi",
-    "tones": [1, 5],
+    "pinyin": "xiū xí",
+    "tones": [1, 2],
     "english": "to rest",
     "audio": "xiu-xi.m4a"
   },
