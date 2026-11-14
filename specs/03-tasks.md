@@ -6,10 +6,9 @@
 - [ ] **T-0.3** Verify `./gradlew test` and `./gradlew assembleDebug` succeed inside `android/`.
 
 ## Milestone 1: Starter Content & Audio Pipeline (`FR-1`)
-- [x] **T-1.1** Create `content/words.json` with 16 starter words (`id`, `hanzi`, `pinyin`, `tones`, `english`, `audio`).
-- [x] **T-1.2** Add `scripts/generate_placeholder_audio.py` (using `say`/`ffmpeg`) to generate placeholder `.m4a` clips in `content/audio/` matching every entry in `content/words.json`.
-- [x] **T-1.3** Implement Room database (`WordEntity`, `WordDao`, `AppDatabase`) and additive seeder (`WordRepository.seedIfNeeded`) from `words.json`.
-- [x] **T-1.4** Write unit tests (`WordsContentValidationTest`) for `words.json` schema integrity and audio file presence (`AC-1.1`, `AC-1.2`).
+- [x] **T-1.1** Create `content/words.json` with starter Traditional Chinese / Taiwanese Mandarin words (`id`, `hanzi`, `pinyin`, `tones`, `english`, `audio`).
+- [x] **T-1.2** Implement Room database (`WordEntity`, `WordDao`, `AppDatabase`) and additive seeder (`WordRepository.seedIfNeeded`) from `words.json`.
+- [x] **T-1.3** Write unit tests (`WordsContentValidationTest`) for `words.json` schema integrity and Traditional Chinese validation (`AC-1.1`–`AC-1.3`).
 
 ## Milestone 2: Ink & Paper Theme & Word List (`FR-2`)
 - [x] **T-2.1** Implement Ink & Paper Material 3 theme tokens (`Color.kt`, `Type.kt`, `Theme.kt`) and tone color helper (`TonePinyinText`, `TonePinyinTest`).

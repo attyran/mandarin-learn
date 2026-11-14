@@ -16,11 +16,13 @@ class WordsContentValidationTest {
     private val simplifiedOnlyChars = setOf(
         '谢', '见', '爱', '兴', '没', '关', '系', '对', '么', '这',
         '个', '们', '来', '时', '会', '说', '国', '语', '学', '习',
-        '欢', '迎', '买', '卖', '钱', '车', '东', '西', '饭', '饮'
+        '欢', '迎', '买', '卖', '钱', '车', '东', '西', '饭', '饮',
+        '卤', '面', '鸡', '笼', '盐', '咸', '饼', '凤', '汤', '鸭',
+        '猪', '肠', '线', '烧', '条', '浆', '萝', '馒'
     )
 
     @Test
-    fun `words json is valid and all audio files exist`() {
+    fun `words json is valid and follows Traditional Chinese schema`() {
         val contentDir = sequenceOf(
             File("../../content"),
             File("../content"),
@@ -57,11 +59,10 @@ class WordsContentValidationTest {
                 "Tones must be between 1 and 5 for ${entry.id}",
                 entry.tones.all { it in 1..5 }
             )
-
-            val audioFile = File(contentDir, "audio/${entry.audio}")
-            assertTrue(
-                "Missing or empty audio file for ${entry.id}: ${audioFile.path}",
-                audioFile.exists() && audioFile.length() > 1000
+            assertEquals(
+                "Audio filename should match <id>.m4a for ${entry.id}",
+                "${entry.id}.m4a",
+                entry.audio
             )
         }
     }

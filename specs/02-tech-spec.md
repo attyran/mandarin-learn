@@ -10,7 +10,6 @@ mandarin-learn/
 ├── content/        # Single source of truth for vocabulary & audio
 │   ├── words.json
 │   └── audio/      # Mono AAC .m4a clips (native on Android & iOS)
-├── scripts/        # Audio conversion & placeholder generation tools
 ├── android/        # Android app (MVP)
 └── ios/            # Future iOS app (Post-MVP)
 ```
@@ -71,13 +70,13 @@ mandarin-learn/
 - **Production Format:** M4A (AAC), mono, 64 kbps, trimmed silence, normalized loudness.
 - **Conversion Command:**
   ```bash
-  ffmpeg -i input.wav -c:a aac -b:a 64k -ac 1 output.m4a
+  ffmpeg -i input.wav -c:a aac -b:a 64k -ac 1 content/audio/<id>.m4a
   ```
-- **Dev Placeholder Script:** A Python/shell helper using macOS `say -v Meijia` (`zh_TW` Taiwanese Mandarin voice) + `ffmpeg` to generate placeholder `.m4a` files for the starter word list so audio playback works end-to-end before real recordings are added.
+- **Missing Audio Handling:** Until a word's `.m4a` recording is placed in `content/audio/`, tapping play surfaces a non-crashing snackbar message (`AC-3.5`).
 
 ## 5. Visual Design System (Ink & Paper)
 
-- **Surface / Background:** Warm cream (`#FAF6F0`)
+- **Surface / Background:** Warm cream (`#FAF6F0`) with light-appearance system bars (`isAppearanceLightStatusBars = true` so the Android status bar clock and icons render in dark text/icons rather than white)
 - **Card / Elevated Surface:** Soft paper (`#FFFDF9`) with subtle warm border (`#E8DFD3`)
 - **Primary Ink:** Deep charcoal ink (`#1F1C18`)
 - **Secondary Ink:** Muted ink (`#6B635B`)

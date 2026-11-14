@@ -126,5 +126,157 @@
     "tones": [2, 1],
     "english": "go home",
     "audio": "hui-jia.m4a"
+  },
+  {
+    "id": "lu-rou-fan",
+    "hanzi": "滷肉飯",
+    "pinyin": "lǔ ròu fàn",
+    "tones": [3, 4, 4],
+    "english": "braised pork rice",
+    "audio": "lu-rou-fan.m4a"
+  },
+  {
+    "id": "niu-rou-mian",
+    "hanzi": "牛肉麵",
+    "pinyin": "niú ròu miàn",
+    "tones": [2, 4, 4],
+    "english": "beef noodle soup",
+    "audio": "niu-rou-mian.m4a"
+  },
+  {
+    "id": "xiao-long-bao",
+    "hanzi": "小籠包",
+    "pinyin": "xiǎo lóng bāo",
+    "tones": [3, 2, 1],
+    "english": "soup dumplings",
+    "audio": "xiao-long-bao.m4a"
+  },
+  {
+    "id": "zhen-zhu-nai-cha",
+    "hanzi": "珍珠奶茶",
+    "pinyin": "zhēn zhū nǎi chá",
+    "tones": [1, 1, 3, 2],
+    "english": "bubble milk tea",
+    "audio": "zhen-zhu-nai-cha.m4a"
+  },
+  {
+    "id": "yan-su-ji",
+    "hanzi": "鹽酥雞",
+    "pinyin": "yán sū jī",
+    "tones": [2, 1, 1],
+    "english": "popcorn chicken",
+    "audio": "yan-su-ji.m4a"
+  },
+  {
+    "id": "ji-pai",
+    "hanzi": "雞排",
+    "pinyin": "jī pái",
+    "tones": [1, 2],
+    "english": "fried chicken cutlet",
+    "audio": "ji-pai.m4a"
+  },
+  {
+    "id": "chou-dou-fu",
+    "hanzi": "臭豆腐",
+    "pinyin": "chòu dòu fu",
+    "tones": [4, 4, 5],
+    "english": "stinky tofu",
+    "audio": "chou-dou-fu.m4a"
+  },
+  {
+    "id": "o-a-jian",
+    "hanzi": "蚵仔煎",
+    "pinyin": "ô á jiān",
+    "tones": [2, 3, 1],
+    "english": "oyster omelet",
+    "audio": "o-a-jian.m4a"
+  },
+  {
+    "id": "dan-bing",
+    "hanzi": "蛋餅",
+    "pinyin": "dàn bǐng",
+    "tones": [4, 3],
+    "english": "Taiwanese egg crepe",
+    "audio": "dan-bing.m4a"
+  },
+  {
+    "id": "feng-li-su",
+    "hanzi": "鳳梨酥",
+    "pinyin": "fèng lí sū",
+    "tones": [4, 2, 1],
+    "english": "pineapple cake",
+    "audio": "feng-li-su.m4a"
+  },
+  {
+    "id": "kong-rou-fan",
+    "hanzi": "控肉飯",
+    "pinyin": "kòng ròu fàn",
+    "tones": [4, 4, 4],
+    "english": "braised pork belly rice",
+    "audio": "kong-rou-fan.m4a"
+  },
+  {
+    "id": "ji-rou-fan",
+    "hanzi": "雞肉飯",
+    "pinyin": "jī ròu fàn",
+    "tones": [1, 4, 4],
+    "english": "shredded chicken rice",
+    "audio": "ji-rou-fan.m4a"
+  },
+  {
+    "id": "dan-zai-mian",
+    "hanzi": "擔仔麵",
+    "pinyin": "dàn zǎi miàn",
+    "tones": [4, 3, 4],
+    "english": "Danzai noodles",
+    "audio": "dan-zai-mian.m4a"
+  },
+  {
+    "id": "da-chang-mian-xian",
+    "hanzi": "大腸麵線",
+    "pinyin": "dà cháng miàn xiàn",
+    "tones": [4, 2, 4, 4],
+    "english": "intestine and oyster vermicelli",
+    "audio": "da-chang-mian-xian.m4a"
+  },
+  {
+    "id": "rou-zong",
+    "hanzi": "肉粽",
+    "pinyin": "ròu zòng",
+    "tones": [4, 4],
+    "english": "sticky rice dumpling",
+    "audio": "rou-zong.m4a"
+  },
+  {
+    "id": "gua-bao",
+    "hanzi": "刈包",
+    "pinyin": "guà bāo",
+    "tones": [4, 1],
+    "english": "pork belly steamed bun",
+    "audio": "gua-bao.m4a"
+  },
+  {
+    "id": "bian-dang",
+    "hanzi": "便當",
+    "pinyin": "biàn dāng",
+    "tones": [4, 1],
+    "english": "Taiwanese bento box",
+    "audio": "bian-dang.m4a"
+  },
+  {
+    "id": "re-chao",
+    "hanzi": "熱炒",
+    "pinyin": "rè chǎo",
+    "tones": [4, 3],
+    "english": "Taiwanese stir-fry",
+    "audio": "re-chao.m4a"
+  },
+  {
+    "id": "san-bei-ji",
+    "hanzi": "三杯雞",
+    "pinyin": "sān bēi jī",
+    "tones": [1, 1, 1],
+    "english": "Three-Cup Chicken",
+    "audio": "san-bei-ji.m4a"
   }
 ]
