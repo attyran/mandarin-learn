@@ -23,6 +23,7 @@ All features, data contracts, and tasks are defined in [`specs/`](specs/) before
 ```text
 mandarin-learn/
 ├── specs/          # Product, technical, task, and Android MVI specifications
+├── design/         # Shared brand & master app icon (app-icon.png)
 ├── content/        # Shared vocabulary (words.json) and mono AAC .m4a audio
 ├── android/        # Android app (Kotlin, Jetpack Compose, MVI, Room, WorkManager)
 └── ios/            # Future iOS app (Post-MVP)

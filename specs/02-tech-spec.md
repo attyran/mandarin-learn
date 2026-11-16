@@ -7,6 +7,7 @@ To support Android first and iOS later without duplicating content or specs:
 ```text
 mandarin-learn/
 ├── specs/          # Platform-agnostic product & technical specs
+├── design/         # Shared brand & icon assets (app-icon.png)
 ├── content/        # Single source of truth for vocabulary & audio
 │   ├── words.json
 │   └── audio/      # Mono AAC .m4a clips (native on Android & iOS)
