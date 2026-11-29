@@ -99,9 +99,11 @@ mandarin-learn/
 
 - `WotdScheduler`: Enqueues a unique periodic `WorkManager` task (`ExistingPeriodicWorkPolicy.KEEP`) targeting ~9:00 AM local time.
 - `WotdWorker`:
-  1. Queries `WordDao` for all words.
-  2. Deterministically selects a word for `LocalDate.now()` (preferring unlearned words, falling back to full list if all are learned).
+  1. Seeds the vocabulary and asks `WordRepository` for the pick for `LocalDate.now()`.
+  2. The repository reuses a saved pick or selects and records one in a Room transaction. It prefers unlearned words and falls back to the full list if all words are learned.
   3. Posts a notification on channel `wotd_channel` with a `PendingIntent` carrying `wordId` to open `WordDetailScreen`.
+- Room version 2 adds `wotd_history`, keyed by epoch day with a reference to the word ID. The migration preserves existing vocabulary and learned progress. History begins with the first saved pick.
+- The repository retains and observes the latest 30 picks, including today's once saved. The history screen updates as Room records picks and reuses the existing vocabulary row and word detail screen.
 
 ## 7. Verification & Testing Plan
 

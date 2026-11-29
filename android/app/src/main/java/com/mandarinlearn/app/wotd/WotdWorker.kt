@@ -15,9 +15,8 @@ import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 import com.mandarinlearn.app.MainActivity
+import com.mandarinlearn.app.MandarinLearnApp
 import com.mandarinlearn.app.R
-import com.mandarinlearn.app.data.AppDatabase
-import com.mandarinlearn.app.data.WordRepository
 import java.time.LocalDate
 
 class WotdWorker(
@@ -26,13 +25,10 @@ class WotdWorker(
 ) : CoroutineWorker(appContext, params) {
 
     override suspend fun doWork(): Result {
-        val db = AppDatabase.getInstance(applicationContext)
-        val repository = WordRepository(db.wordDao(), applicationContext)
+        val repository = (applicationContext as MandarinLearnApp).repository
         repository.seedIfNeeded()
 
-        val allWords = db.wordDao().getAllWords()
-        val selectedWord = WotdSelector.selectForDate(allWords, LocalDate.now())
-            ?: return Result.success()
+        val selectedWord = repository.getOrSelectWotd(LocalDate.now()) ?: return Result.success()
 
         postNotification(selectedWord.id, selectedWord.hanzi, selectedWord.pinyin, selectedWord.english)
         return Result.success()

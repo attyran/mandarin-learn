@@ -7,7 +7,7 @@ import com.mandarinlearn.app.wotd.WotdScheduler
 
 class MandarinLearnApp : Application() {
     val database: AppDatabase by lazy { AppDatabase.getInstance(this) }
-    val repository: WordRepository by lazy { WordRepository(database.wordDao(), this) }
+    val repository: WordRepository by lazy { WordRepository(database, this) }
 
     override fun onCreate() {
         super.onCreate()

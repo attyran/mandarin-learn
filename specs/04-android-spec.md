@@ -81,3 +81,7 @@ object WordDetailContract {
     }
 }
 ```
+
+### 2.3 Word of the Day History (`WotdHistoryContract`)
+
+`UiState` includes `Loading`, `Success` with dated vocabulary entries, and `Error`. A `LoadHistory` intent starts observing saved picks. The screen updates when today's pick is saved.

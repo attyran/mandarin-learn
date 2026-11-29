@@ -36,10 +36,12 @@ A personal Mandarin vocabulary app for Android where every word features pronunc
   - `AC-3.5`: If an audio clip is missing or fails to load, the app shows a non-crashing inline/snackbar error message.
   - `AC-3.6`: Tapping "Got it" marks the word as learned (persisted to Room) and updates the UI state; tapping again allows unmarking if needed.
 
-### FR-4: Word of the Day (WOTD) Notification & Deep Link
-- **Description:** A daily local notification reminds the user to review one word per day and opens directly to that word's detail screen.
+### FR-4: Word of the Day Notification & History
+- **Description:** A daily local notification reminds the user to review one word per day and opens directly to that word's detail screen. The Word List links to a history of past picks.
 - **Acceptance Criteria:**
   - `AC-4.1`: A daily periodic `WorkManager` job is scheduled (default morning time, e.g., 9:00 AM local).
   - `AC-4.2`: On Android 13+ (API 33+), the app requests `POST_NOTIFICATIONS` permission gracefully and continues functioning if denied.
   - `AC-4.3`: Notification shows the day's word (hanzi + pinyin or prompt) and tapping it opens the app directly to `WordDetail` for that word ID.
   - `AC-4.4`: WOTD selection is deterministic for a given calendar date and prioritizes unlearned words when available.
+  - `AC-4.5` — The app saves one pick per local date when the daily job runs, including when notifications are disabled. Later changes to learned status preserve the saved pick.
+  - `AC-4.6` — Word of the Day history shows the latest 30 saved picks, newest first, with their dates. Today's pick appears as soon as it is saved and counts toward the cap. Tapping a pick opens its word detail. History starts collecting after the feature is installed and explains an empty list.

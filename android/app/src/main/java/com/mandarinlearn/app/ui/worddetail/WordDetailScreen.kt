@@ -46,6 +46,7 @@ import com.mandarinlearn.app.ui.theme.VermilionSeal
 @Composable
 fun WordDetailScreen(
     viewModel: WordDetailViewModel,
+    backLabel: String,
     onBack: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -103,7 +104,7 @@ fun WordDetailScreen(
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     TextButton(onClick = onBack) {
-                        Text(text = "← Words", color = SecondaryInk)
+                        Text(text = backLabel, color = SecondaryInk)
                     }
                 }
             }
@@ -125,7 +126,7 @@ fun WordDetailScreen(
                     ) {
                         TextButton(onClick = onBack) {
                             Text(
-                                text = "← Words",
+                                text = backLabel,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = SecondaryInk
                             )

@@ -24,6 +24,7 @@
 - [x] **T-4.1** Implement `WotdSelector` with unit tests (`WotdSelectorTest`) for deterministic date selection and unlearned-first priority (`AC-4.4`).
 - [x] **T-4.2** Implement `WotdWorker`, `WotdScheduler`, notification channel, and `POST_NOTIFICATIONS` permission flow (`AC-4.1`, `AC-4.2`).
 - [x] **T-4.3** Wire notification `PendingIntent` deep link (`mandarinlearn://word/{wordId}`) to open `WordDetailScreen` for the selected word (`AC-4.3`).
+- [x] **T-4.4** Save daily picks with a Room migration and add a dated history screen linked from the Word List (`AC-4.5`, `AC-4.6`).
 
 ## Milestone 5: End-to-End MVP Verification
 - [ ] **T-5.1** Run full unit test suite (`./gradlew test`) and debug APK build (`./gradlew assembleDebug`).

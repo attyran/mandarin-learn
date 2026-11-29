@@ -10,6 +10,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.res.stringResource
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavType
@@ -23,6 +24,8 @@ import com.mandarinlearn.app.ui.worddetail.WordDetailScreen
 import com.mandarinlearn.app.ui.worddetail.WordDetailViewModel
 import com.mandarinlearn.app.ui.wordlist.WordListScreen
 import com.mandarinlearn.app.ui.wordlist.WordListViewModel
+import com.mandarinlearn.app.ui.wotdhistory.WotdHistoryScreen
+import com.mandarinlearn.app.ui.wotdhistory.WotdHistoryViewModel
 
 class MainActivity : ComponentActivity() {
 
@@ -43,6 +46,9 @@ class MainActivity : ComponentActivity() {
         setContent {
             MandarinLearnTheme {
                 val navController = rememberNavController()
+                val openWord: (String) -> Unit = { wordId ->
+                    navController.navigate("word/$wordId")
+                }
 
                 NavHost(
                     navController = navController,
@@ -54,9 +60,19 @@ class MainActivity : ComponentActivity() {
                         )
                         WordListScreen(
                             viewModel = listViewModel,
-                            onWordClick = { wordId ->
-                                navController.navigate("word/$wordId")
-                            }
+                            onWordClick = openWord,
+                            onHistoryClick = { navController.navigate("wotd_history") }
+                        )
+                    }
+
+                    composable("wotd_history") {
+                        val historyViewModel: WotdHistoryViewModel = viewModel(
+                            factory = WotdHistoryViewModel.Factory(app.repository)
+                        )
+                        WotdHistoryScreen(
+                            viewModel = historyViewModel,
+                            onWordClick = openWord,
+                            onBack = { navController.popBackStack() }
                         )
                     }
 
@@ -76,6 +92,13 @@ class MainActivity : ComponentActivity() {
                         )
                         WordDetailScreen(
                             viewModel = detailViewModel,
+                            backLabel = stringResource(
+                                if (navController.previousBackStackEntry?.destination?.route == "wotd_history") {
+                                    R.string.back_to_history
+                                } else {
+                                    R.string.back_to_words
+                                }
+                            ),
                             onBack = {
                                 if (!navController.popBackStack()) {
                                     navController.navigate("wordlist") {
