@@ -11,11 +11,14 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -24,6 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mandarinlearn.app.R
 import com.mandarinlearn.app.ui.components.WordListRow
+import com.mandarinlearn.app.ui.components.rememberWordRecordingPlayback
 import com.mandarinlearn.app.ui.theme.PaperCreamBackground
 import com.mandarinlearn.app.ui.theme.SecondaryInk
 import com.mandarinlearn.app.ui.theme.VermilionSeal
@@ -38,10 +42,15 @@ fun WotdHistoryScreen(
     onBack: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val playRecording = rememberWordRecordingPlayback(snackbarHostState)
     val dateFormatter = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
         .withLocale(LocalConfiguration.current.locales[0])
 
-    Scaffold(containerColor = PaperCreamBackground) { innerPadding ->
+    Scaffold(
+        containerColor = PaperCreamBackground,
+        snackbarHost = { SnackbarHost(snackbarHostState) }
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -92,6 +101,7 @@ fun WotdHistoryScreen(
                                     )
                                     WordListRow(
                                         word = entry.word,
+                                        onPlayRecording = playRecording,
                                         onClick = { onWordClick(entry.word.id) }
                                     )
                                 }

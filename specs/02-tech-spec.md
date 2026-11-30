@@ -73,7 +73,7 @@ mandarin-learn/
   ```bash
   ffmpeg -i input.wav -c:a aac -b:a 64k -ac 1 content/audio/<id>.m4a
   ```
-- **Missing Audio Handling:** Until a word's `.m4a` recording is placed in `content/audio/`, tapping play surfaces a non-crashing snackbar message (`AC-3.5`).
+- **Recording Availability:** Android uses the packaged audio asset to determine whether to show the speaker button in word rows and playback controls on the detail card. Each list screen shares a player across its rows. A missing clip shows an inline status on the detail card, and playback failures surface a snackbar (`AC-2.5`, `AC-3.5`).
 
 ## 5. Visual Design System (Ink & Paper)
 

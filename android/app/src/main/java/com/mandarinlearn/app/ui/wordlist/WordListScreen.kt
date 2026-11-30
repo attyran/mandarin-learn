@@ -15,16 +15,20 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mandarinlearn.app.R
 import com.mandarinlearn.app.ui.components.WordListRow
+import com.mandarinlearn.app.ui.components.rememberWordRecordingPlayback
 import com.mandarinlearn.app.ui.theme.PaperCreamBackground
 import com.mandarinlearn.app.ui.theme.SecondaryInk
 import com.mandarinlearn.app.ui.theme.VermilionSeal
@@ -36,9 +40,12 @@ fun WordListScreen(
     onHistoryClick: () -> Unit
 ) {
     val state by viewModel.uiState.collectAsState()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val playRecording = rememberWordRecordingPlayback(snackbarHostState)
 
     Scaffold(
-        containerColor = PaperCreamBackground
+        containerColor = PaperCreamBackground,
+        snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
         when (val currentState = state) {
             is WordListContract.UiState.Loading -> {
@@ -111,6 +118,7 @@ fun WordListScreen(
                         items(currentState.words, key = { it.id }) { word ->
                             WordListRow(
                                 word = word,
+                                onPlayRecording = playRecording,
                                 onClick = { onWordClick(word.id) }
                             )
                         }

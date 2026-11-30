@@ -8,6 +8,8 @@
     <string name="learned_badge">Learned</string>
     <string name="progress_summary">%1$d / %2$d learned</string>
     <string name="audio_error_message">Could not play audio clip (%1$s)</string>
+    <string name="play_word_recording">Play recording for %1$s</string>
+    <string name="recording_unavailable">No recording yet</string>
     <string name="wotd_channel_name">Word of the Day</string>
     <string name="wotd_channel_description">Daily Mandarin vocabulary reminder</string>
     <string name="wotd_notification_title">Word of the Day: %1$s</string>

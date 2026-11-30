@@ -25,6 +25,7 @@ A personal Mandarin vocabulary app for Android where every word features pronunc
   - `AC-2.2`: Each row clearly distinguishes learned vs. not-learned state (e.g., vermilion check/seal vs. subtle outline).
   - `AC-2.3`: Tapping any word navigates to the Word Detail screen for that word.
   - `AC-2.4`: Screen header shows overall progress (e.g., `X / N learned`).
+  - `AC-2.5`: Word rows show an accessible speaker button when a recording is bundled, including in Word of the Day history. Tapping it plays the word at normal speed on the current screen. Tapping a speaker button restarts the selected recording or replaces the current recording.
 
 ### FR-3: Word Detail Screen (Ink & Paper)
 - **Description:** Focused single-word card presenting hanzi, tone-marked & tone-colored pinyin, English meaning, audio playback controls, and a "Got it" learned toggle.
@@ -33,7 +34,7 @@ A personal Mandarin vocabulary app for Android where every word features pronunc
   - `AC-3.2`: Tone colors are always paired with standard pinyin tone marks (never color alone).
   - `AC-3.3`: Tapping the primary play button ("Hear [NAME] say it") plays the bundled `.m4a` audio at normal speed (1.0x); tapping again while playing restarts from the beginning.
   - `AC-3.4`: A slow-speed control plays the same audio at reduced speed (e.g., 0.65x) without distorting pitch; tapping again while playing restarts from the beginning.
-  - `AC-3.5`: If an audio clip is missing or fails to load, the app shows a non-crashing inline/snackbar error message.
+  - `AC-3.5`: When a recording is missing, the detail card shows "No recording yet" in place of playback controls. A recording that fails to play shows a snackbar error.
   - `AC-3.6`: Tapping "Got it" marks the word as learned (persisted to Room) and updates the UI state; tapping again allows unmarking if needed.
 
 ### FR-4: Word of the Day Notification & History

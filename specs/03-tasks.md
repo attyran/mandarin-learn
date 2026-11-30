@@ -14,11 +14,13 @@
 - [x] **T-2.1** Implement Ink & Paper Material 3 theme tokens (`Color.kt`, `Type.kt`, `Theme.kt`) and tone color helper (`TonePinyinText`, `TonePinyinTest`).
 - [x] **T-2.2** Implement MVI `WordListContract` (`UiState`, `Intent`), `WordListViewModel`, and `WordListScreen` showing progress header (`X / N learned`), word rows, and learned/not-learned seal (`AC-2.1`, `AC-2.2`, `AC-2.4`).
 - [x] **T-2.3** Wire Navigation Compose in `MainActivity` from `WordListScreen` to `WordDetailScreen(wordId)` (`AC-2.3`).
+- [x] **T-2.4** Show a speaker button in shared word rows and play the bundled recording in place (`AC-2.5`).
 
 ## Milestone 3: Word Detail & Audio Playback (`FR-3`)
 - [x] **T-3.1** Implement `WordAudioPlayer` supporting asset `.m4a` playback at `1.0f` and `0.65f` speed with restart-from-beginning on re-tap and clean lifecycle release (`AC-3.3`–`AC-3.5`).
 - [x] **T-3.2** Implement MVI `WordDetailContract` (`UiState`, `Intent`), `WordDetailViewModel`, and `WordDetailScreen` with large hanzi, tone-colored + tone-marked pinyin, English meaning, "Hear [NAME] say it" button, slow-speed button, and "Got it" toggle (`AC-3.1`–`AC-3.6`).
 - [ ] **T-3.3** Add Compose UI / instrumented tests verifying "Got it" updates Room and UI state.
+- [x] **T-3.4** Show recording availability on the detail card and offer playback for bundled clips (`AC-3.5`).
 
 ## Milestone 4: Word of the Day Notification (`FR-4`)
 - [x] **T-4.1** Implement `WotdSelector` with unit tests (`WotdSelectorTest`) for deterministic date selection and unlearned-first priority (`AC-4.4`).

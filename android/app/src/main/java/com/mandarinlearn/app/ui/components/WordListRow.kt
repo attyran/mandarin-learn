@@ -10,13 +10,17 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -31,6 +35,7 @@ import com.mandarinlearn.app.ui.theme.VermilionSeal
 @Composable
 fun WordListRow(
     word: WordEntity,
+    onPlayRecording: (String) -> Unit,
     onClick: () -> Unit
 ) {
     Surface(
@@ -66,7 +71,23 @@ fun WordListRow(
                 )
             }
 
-            LearnedStatusSeal(isLearned = word.isLearned)
+            Row(
+                modifier = Modifier.padding(start = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                if (rememberHasRecording(word.audioFile)) {
+                    IconButton(onClick = { onPlayRecording(word.audioFile) }) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_recording_available),
+                            contentDescription = stringResource(R.string.play_word_recording, word.hanzi),
+                            modifier = Modifier.size(20.dp),
+                            tint = SecondaryInk
+                        )
+                    }
+                }
+                LearnedStatusSeal(isLearned = word.isLearned)
+            }
         }
     }
 }

@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import com.mandarinlearn.app.R
 import com.mandarinlearn.app.audio.WordAudioPlayer
 import com.mandarinlearn.app.ui.components.TonePinyinText
+import com.mandarinlearn.app.ui.components.rememberHasRecording
 import com.mandarinlearn.app.ui.theme.PaperBorder
 import com.mandarinlearn.app.ui.theme.PaperCardSurface
 import com.mandarinlearn.app.ui.theme.PaperCreamBackground
@@ -165,58 +166,66 @@ fun WordDetailScreen(
                             )
                             Spacer(modifier = Modifier.height(36.dp))
 
-                            // Primary "Hear [NAME] say it" button (1.0x)
-                            Button(
-                                onClick = {
-                                    audioPlayer.play(
-                                        audioFile = currentWord.audioFile,
-                                        speed = WordAudioPlayer.NORMAL_SPEED,
-                                        onError = { failedFile ->
-                                            viewModel.onIntent(
-                                                WordDetailContract.Intent.AudioPlaybackFailed(failedFile)
-                                            )
-                                        }
+                            if (rememberHasRecording(currentWord.audioFile)) {
+                                // Primary "Hear [NAME] say it" button (1.0x)
+                                Button(
+                                    onClick = {
+                                        audioPlayer.play(
+                                            audioFile = currentWord.audioFile,
+                                            speed = WordAudioPlayer.NORMAL_SPEED,
+                                            onError = { failedFile ->
+                                                viewModel.onIntent(
+                                                    WordDetailContract.Intent.AudioPlaybackFailed(failedFile)
+                                                )
+                                            }
+                                        )
+                                    },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(54.dp),
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = VermilionSeal,
+                                        contentColor = Color.White
                                     )
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(54.dp),
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = VermilionSeal,
-                                    contentColor = Color.White
-                                )
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.hear_voice_say_it, voiceName),
-                                    style = MaterialTheme.typography.bodyLarge.copy(color = Color.White)
-                                )
-                            }
-
-                            Spacer(modifier = Modifier.height(12.dp))
-
-                            // Slow speed button (0.65x)
-                            OutlinedButton(
-                                onClick = {
-                                    audioPlayer.play(
-                                        audioFile = currentWord.audioFile,
-                                        speed = WordAudioPlayer.SLOW_SPEED,
-                                        onError = { failedFile ->
-                                            viewModel.onIntent(
-                                                WordDetailContract.Intent.AudioPlaybackFailed(failedFile)
-                                            )
-                                        }
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.hear_voice_say_it, voiceName),
+                                        style = MaterialTheme.typography.bodyLarge.copy(color = Color.White)
                                     )
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(48.dp),
-                                shape = RoundedCornerShape(14.dp),
-                                border = BorderStroke(1.dp, PaperBorder)
-                            ) {
+                                }
+
+                                Spacer(modifier = Modifier.height(12.dp))
+
+                                // Slow speed button (0.65x)
+                                OutlinedButton(
+                                    onClick = {
+                                        audioPlayer.play(
+                                            audioFile = currentWord.audioFile,
+                                            speed = WordAudioPlayer.SLOW_SPEED,
+                                            onError = { failedFile ->
+                                                viewModel.onIntent(
+                                                    WordDetailContract.Intent.AudioPlaybackFailed(failedFile)
+                                                )
+                                            }
+                                        )
+                                    },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(48.dp),
+                                    shape = RoundedCornerShape(14.dp),
+                                    border = BorderStroke(1.dp, PaperBorder)
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.slow_speed_label),
+                                        style = MaterialTheme.typography.bodyMedium.copy(color = PrimaryInk)
+                                    )
+                                }
+                            } else {
                                 Text(
-                                    text = stringResource(R.string.slow_speed_label),
-                                    style = MaterialTheme.typography.bodyMedium.copy(color = PrimaryInk)
+                                    text = stringResource(R.string.recording_unavailable),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = SecondaryInk
                                 )
                             }
                         }
