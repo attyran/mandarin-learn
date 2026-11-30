@@ -7,7 +7,6 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -18,6 +17,7 @@ import com.mandarinlearn.app.MainActivity
 import com.mandarinlearn.app.MandarinLearnApp
 import com.mandarinlearn.app.R
 import java.time.LocalDate
+import androidx.core.net.toUri
 
 class WotdWorker(
     appContext: Context,
@@ -47,7 +47,7 @@ class WotdWorker(
 
         val deepLinkIntent = Intent(
             Intent.ACTION_VIEW,
-            Uri.parse("mandarinlearn://word/$wordId"),
+            "mandarinlearn://word/$wordId".toUri(),
             applicationContext,
             MainActivity::class.java
         ).apply {

@@ -62,11 +62,12 @@ fun WordDetailScreen(
     }
 
     val audioErrorFile = (state as? WordDetailContract.UiState.Success)?.audioError
+    val audioErrorMessage = audioErrorFile?.let {
+        stringResource(R.string.audio_error_message, it)
+    }
     LaunchedEffect(audioErrorFile) {
-        if (audioErrorFile != null) {
-            snackbarHostState.showSnackbar(
-                context.getString(R.string.audio_error_message, audioErrorFile)
-            )
+        if (audioErrorMessage != null) {
+            snackbarHostState.showSnackbar(audioErrorMessage)
             viewModel.onIntent(WordDetailContract.Intent.DismissAudioError)
         }
     }

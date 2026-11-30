@@ -48,7 +48,7 @@ class WordAudioPlayer(
             player.prepare()
             player.playbackParams = PlaybackParams().setSpeed(speed)
             player.start()
-        } catch (e: Exception) {
+        } catch (_: Exception) {
             release()
             onError(audioFile)
         }
